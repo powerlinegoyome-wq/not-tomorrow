@@ -1,0 +1,177 @@
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --accent-color: #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Typography */
+h1 {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: #cccccc;
+  margin-bottom: 2rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+/* Inputs & Buttons */
+input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--text-color);
+  color: var(--text-color);
+  font-size: 2rem;
+  font-family: inherit;
+  padding: 0.5rem;
+  width: 100px;
+  text-align: center;
+  outline: none;
+  margin: 1rem 0;
+}
+
+input:focus {
+  border-bottom-color: #888888;
+}
+
+button {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-family: inherit;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #cccccc;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--text-color);
+}
+
+.secondary-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.danger-btn {
+  background-color: transparent;
+  color: #ff3333;
+  border: 1px solid #ff3333;
+}
+
+.danger-btn:hover {
+  background-color: rgba(255, 51, 51, 0.1);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Specific Components */
+.onboarding-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.story-container {
+  text-align: left;
+  border-left: 4px solid var(--text-color);
+  padding-left: 1rem;
+  margin-top: 2rem;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8px, 1fr));
+  gap: 2px;
+  margin-top: 2rem;
+}
+
+.grid-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--text-color);
+}
+
+.grid-cell.past {
+  background-color: var(--accent-color);
+}
+
+.grid-cell.current {
+  background-color: #ff3333; /* A stark reminder of the present */
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.timer-display {
+  font-size: 4rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 2rem 0;
+}
